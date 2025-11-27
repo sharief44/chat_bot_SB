@@ -1,4 +1,6 @@
+# ==========================
 # Python
+# ==========================
 __pycache__/
 *.pyc
 *.pyo
@@ -7,16 +9,33 @@ venv/
 .env
 .env.*
 
-# local embeddings + big model artifacts (keep out if you don't want them in repo)
-content/embeddings/
+# ==========================
+# Local scraper (DO NOT DEPLOY)
+# ==========================
+backend/server.py
+backend/scrape/
 
-*.faiss
-*.npy
-pages.faiss
-pages.json
-pages_meta.json
+# ==========================
+# Important Note:
+# Do NOT ignore embeddings or pages.json
+# because they are needed on Render.
+#
+# So REMOVE any rule that hides:
+#   backend/embeddings/*.npy
+#   backend/embeddings/pages.json
+#   backend/embeddings/pages_meta.json
+# ==========================
 
-# large model files, safety
+# ==========================
+# OS / Editor
+# ==========================
+.DS_Store
+.idea/
+.vscode/
+
+# ==========================
+# Large model weights (not used in your project)
+# ==========================
 *.safetensors
 *.bin
 *.onnx
@@ -24,7 +43,7 @@ pages_meta.json
 *.pt
 *.pth
 
-# OS / editors
-.DS_Store
-.idea/
-.vscode/
+# ==========================
+# OPTIONAL — if you ever download large raw datasets
+# ==========================
+downloads/
